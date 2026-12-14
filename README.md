@@ -1,15 +1,15 @@
 # DeepEmotion-Vision 🎭
-### Reconnaissance d'émotions faciales en temps réel — CNN + Transfer Learning (FER-2013)
+### Reconnaissance d'émotions faciales en temps réel : CNN (FER-2013)
 
 ---
 
 ## Démonstration
 
-| 😢 **Tristesse — 68.8%** | 😊 **Joie — 21.6%** |
+| 😢 **Tristesse (68.8%)** | 😊 **Joie (21.6%)** |
 |:---:|:---:|
 | ![Tristesse](screenshots/capture_20260410_132823.png) | ![Joie](screenshots/capture_20260410_132844.png) |
 
-| 😨 **Peur — 43.6%** | 😡 **Colère — 61.4%** |
+| 😨 **Peur (43.6%)** | 😡 **Colère (61.4%)** |
 |:---:|:---:|
 | ![Peur](screenshots/capture_20260410_132949.png) | ![Colère](screenshots/capture_20260410_133042.png) |
 
@@ -43,10 +43,10 @@ Un CNN entraîné sur le dataset **FER-2013** (35 887 images, 7 émotions) déte
 ## Fonctionnalités
 
 - **Détection robuste** via MediaPipe Face Detection (fallback automatique sur Haar Cascade si absent)
-- **Panneau de probabilités** en temps réel — 7 barres colorées affichées en live
-- **Lissage temporel** — vote majoritaire sur 5 frames pour un affichage stable
+- **Panneau de probabilités** en temps réel : 7 barres colorées affichées en live
+- **Lissage temporel** : vote majoritaire sur 5 frames pour un affichage stable
 - **Screenshot instantané** avec la touche `S` (sauvegarde dans `screenshots/`)
-- **Deux approches de modélisation** : CNN from scratch + Transfer Learning MobileNetV2
+- **Modèle** : CNN from scratch (une piste Transfer Learning MobileNetV2 est prévue dans le notebook, non exécutée)
 
 ---
 
@@ -63,10 +63,10 @@ Input (48×48×1)
     → Softmax(7)
 ```
 
-### Transfer Learning (MobileNetV2)
+### Transfer Learning (MobileNetV2) : piste prévue, non exécutée
 - Base pré-entraînée sur ImageNet, gelée en Phase 1
 - Fine-tuning des 30 dernières couches en Phase 2 (lr = 1e-4)
-- Objectif : **65–70% accuracy** contre ~56% pour le CNN from scratch
+- Le code est dans la section 9 du notebook, mais il n'a jamais été exécuté : aucun résultat mesuré
 
 ---
 
@@ -91,9 +91,9 @@ Le fichier `mon_modele.keras` est directement inclus dans ce dépôt.
 
 ```
 projet-vision-par-ordi/
-├── code projet.ipynb       # Notebook : CNN from scratch + Transfer Learning MobileNetV2
+├── code projet.ipynb       # Notebook : CNN from scratch (+ piste MobileNetV2 non exécutée)
 ├── demo_webcam.py          # Démo temps réel (webcam + panneau de probabilités)
-├── mon_modele.keras        # Modèle CNN pré-entraîné (4.2 MB — prêt à l'emploi)
+├── mon_modele.keras        # Modèle CNN pré-entraîné (4.2 MB, prêt à l'emploi)
 ├── screenshots/            # Captures d'écran de la démo
 │   ├── capture_20260410_132823.png   # Tristesse 68.8%
 │   ├── capture_20260410_132844.png   # Joie 21.6%
@@ -149,7 +149,7 @@ python demo_webcam.py
 Ouvrez `code projet.ipynb` dans Jupyter ou PyCharm. Le notebook contient :
 
 - **Sections 1–8** : CNN from scratch avec data augmentation, EarlyStopping, ReduceLROnPlateau
-- **Section 9** : Transfer Learning MobileNetV2 (Phase 1 feature extraction + Phase 2 fine-tuning)
+- **Section 9** : Transfer Learning MobileNetV2 (Phase 1 feature extraction + Phase 2 fine-tuning) : piste prévue, non exécutée
 
 Structure attendue du dataset :
 ```
@@ -157,7 +157,7 @@ fer2013/
 ├── train/   (angry/ disgust/ fear/ happy/ sad/ surprise/ neutral/)
 └── test/    (même structure)
 ```
-Dataset disponible sur [Kaggle — FER-2013](https://www.kaggle.com/datasets/msambare/fer2013).
+Dataset disponible sur [Kaggle (FER-2013)](https://www.kaggle.com/datasets/msambare/fer2013).
 
 ---
 
@@ -166,25 +166,24 @@ Dataset disponible sur [Kaggle — FER-2013](https://www.kaggle.com/datasets/msa
 | Approche | Accuracy (test) | Notes |
 |----------|----------------|-------|
 | CNN from scratch (15 epochs) | **55.89%** | Modèle inclus dans le repo |
-| CNN + data augmentation + callbacks | ~58–62% | Avec EarlyStopping |
-| Transfer Learning MobileNetV2 | ~65–70% | Section 9 du notebook |
+| Transfer Learning MobileNetV2 | piste prévue, non exécutée | Section 9 du notebook |
 
-> FER-2013 est un dataset difficile (labels bruités). L'état de l'art atteint ~71–75%.
+> FER-2013 est un dataset difficile (labels bruités).
 
 ---
 
 ## Technologies utilisées
 
-- [TensorFlow / Keras](https://www.tensorflow.org/) — Deep learning
-- [MediaPipe](https://mediapipe.dev/) — Détection de visage robuste
-- [OpenCV](https://opencv.org/) — Traitement d'image et rendu vidéo
-- [NumPy](https://numpy.org/) — Calcul numérique
-- [Scikit-learn](https://scikit-learn.org/) — Métriques et évaluation
-- [Matplotlib](https://matplotlib.org/) / [Seaborn](https://seaborn.pydata.org/) — Visualisation
+- [TensorFlow / Keras](https://www.tensorflow.org/) : Deep learning
+- [MediaPipe](https://mediapipe.dev/) : Détection de visage robuste
+- [OpenCV](https://opencv.org/) : Traitement d'image et rendu vidéo
+- [NumPy](https://numpy.org/) : Calcul numérique
+- [Scikit-learn](https://scikit-learn.org/) : Métriques et évaluation
+- [Matplotlib](https://matplotlib.org/) / [Seaborn](https://seaborn.pydata.org/) : Visualisation
 
 ---
 
 ## Auteure
 
-**Stephanie Vanelle Mangoua** — Étudiante ingénieure à l'ESIEA
+**Stephanie Vanelle Mangoua** (étudiante ingénieure à l'ESIEA)
 Projet réalisé dans le cadre du cours *Vision par Ordinateur*
